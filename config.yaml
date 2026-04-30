@@ -1,0 +1,59 @@
+# ── 智能邮件工单分发 Agent 配置文件 ──
+
+llm:
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
+  api_key: "sk-901c82ab47cb4872baf0d5752857e112"
+  temperature: 0.3
+  max_tokens: 2048
+
+agents:
+  classification:
+    enabled: true
+    urgency_levels:
+      - low
+      - medium
+      - high
+      - critical
+    categories:
+      - bug_report
+      - feature_request
+      - billing_inquiry
+      - account_issue
+      - technical_support
+      - general_inquiry
+  routing:
+    enabled: true
+    team:
+      - name: 张三
+        roles: [backend, database]
+        skills: [Python, PostgreSQL, Redis]
+        workload_capacity: 5
+      - name: 李四
+        roles: [frontend, mobile]
+        skills: [React, Flutter, UI/UX]
+        workload_capacity: 4
+      - name: 王五
+        roles: [devops, security]
+        skills: [Docker, K8s, AWS, CI/CD]
+        workload_capacity: 3
+      - name: 赵六
+        roles: [customer_support, billing]
+        skills: [CRM, Stripe, 客户沟通]
+        workload_capacity: 6
+  summary:
+    enabled: true
+    max_length: 500
+  notification:
+    enabled: true
+    channels: [console, webhook]
+    webhook_url: ""
+  archiving:
+    enabled: true
+    database_path: data/tickets.db
+
+orchestrator:
+  max_retries: 3
+  timeout_seconds: 60
+  log_level: INFO
+  execution_mode: sequential

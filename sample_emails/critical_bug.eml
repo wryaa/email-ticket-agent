@@ -1,0 +1,14 @@
+From: emergency@bigclient.com
+Subject: URGENT: Production Database Connection Pool Exhausted - All Services Down
+
+Our production PostgreSQL cluster (pg-cluster-prod-01) just ran out of connection slots.
+All 200 connections are stuck in "idle in transaction" state.
+
+Error from our monitoring:
+2024-06-15 09:23:45 FATAL: remaining connection slots are reserved for non-replication superuser connections
+2024-06-15 09:23:45 ERROR ApplicationServer: HikariPool-1 - Connection is not available, request timed out after 30000ms
+
+This is affecting ALL customers. We have a P0 incident open.
+Please escalate immediately. Call me at +1-555-0123.
+
+-- Sarah Chen, VP Engineering
